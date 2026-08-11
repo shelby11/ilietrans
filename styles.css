@@ -1,0 +1,372 @@
+/* ILIE-TRANS SRL — site de prezentare */
+
+:root {
+  --indigo-900: #23215f;
+  --indigo-700: #2e2b85;   /* culoarea logo-ului */
+  --indigo-600: #3a37a0;
+  --indigo-100: #e6e6f4;
+  --indigo-50:  #f3f3fa;
+  --accent:     #ea580c;
+  --accent-dark:#c2410c;
+  --text:       #1e2130;
+  --text-muted: #555a6e;
+  --surface:    #ffffff;
+  --border:     #d9daea;
+
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+
+  --space-1: 0.5rem;
+  --space-2: 1rem;
+  --space-3: 1.5rem;
+  --space-4: 2rem;
+  --space-6: 3rem;
+  --space-8: 4rem;
+
+  --radius: 12px;
+  --shadow-card: 0 2px 12px rgba(35, 33, 95, 0.08);
+  --max-width: 72rem;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}
+
+body {
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.65;
+  color: var(--text);
+  background: var(--surface);
+  -webkit-font-smoothing: antialiased;
+}
+
+img { max-width: 100%; height: auto; display: block; }
+
+a { color: var(--indigo-700); }
+a:focus-visible,
+button:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.container {
+  max-width: var(--max-width);
+  margin-inline: auto;
+  padding-inline: var(--space-3);
+}
+
+/* ---------- Header ---------- */
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  min-height: 4.25rem;
+  flex-wrap: wrap;
+  padding-block: var(--space-1);
+}
+
+.logo-link { display: inline-flex; align-items: center; }
+.logo-img { width: auto; height: 2.4rem; }
+
+.site-nav {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.site-nav a {
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: var(--indigo-900);
+  padding: 0.5rem 0.75rem;
+  border-radius: 8px;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.site-nav a:hover { background: var(--indigo-50); }
+
+.site-nav .nav-cta {
+  background: var(--indigo-700);
+  color: #fff;
+}
+.site-nav .nav-cta:hover { background: var(--indigo-600); }
+
+/* ---------- Hero ---------- */
+
+.hero {
+  position: relative;
+  background: linear-gradient(135deg, var(--indigo-900) 0%, var(--indigo-700) 60%, var(--indigo-600) 100%);
+  color: #fff;
+  padding-block: var(--space-8) calc(var(--space-8) + 3rem);
+  overflow: hidden;
+}
+
+.hero-inner {
+  max-width: 46rem;
+}
+
+.hero-eyebrow {
+  display: inline-block;
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #cfd0f0;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 999px;
+  padding: 0.35rem 0.9rem;
+  margin-bottom: var(--space-3);
+}
+
+.hero h1 {
+  font-size: clamp(2rem, 5vw, 3.25rem);
+  line-height: 1.15;
+  font-weight: 700;
+  margin-bottom: var(--space-3);
+}
+
+.hero-sub {
+  font-size: clamp(1.05rem, 2vw, 1.2rem);
+  color: #dcddf5;
+  margin-bottom: var(--space-4);
+  max-width: 40rem;
+}
+
+.hero-actions {
+  display: flex;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+}
+
+.btn {
+  display: inline-block;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 1rem;
+  padding: 0.8rem 1.6rem;
+  border-radius: 10px;
+  transition: background-color 0.2s ease, transform 0.15s ease;
+  cursor: pointer;
+}
+.btn:active { transform: scale(0.97); }
+
+.btn-primary {
+  background: var(--accent);
+  color: #fff;
+}
+.btn-primary:hover { background: var(--accent-dark); }
+
+.btn-ghost {
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+}
+.btn-ghost:hover { background: rgba(255, 255, 255, 0.2); }
+
+.hero-road {
+  position: absolute;
+  inset-inline: 0;
+  bottom: -1px;
+  width: 100%;
+  height: 4rem;
+  color: var(--surface);
+}
+
+/* ---------- Secțiuni ---------- */
+
+.section { padding-block: var(--space-8); }
+
+.section-alt { background: var(--indigo-50); }
+
+.section-title {
+  font-size: clamp(1.6rem, 3.5vw, 2.2rem);
+  color: var(--indigo-900);
+  margin-bottom: var(--space-3);
+  position: relative;
+  padding-bottom: var(--space-1);
+}
+.section-title::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 3.5rem;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--accent);
+}
+
+.section-intro {
+  font-size: 1.1rem;
+  color: var(--text-muted);
+  max-width: 46rem;
+  margin-bottom: var(--space-4);
+}
+
+/* ---------- Despre noi ---------- */
+
+.about-grid {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: var(--space-6);
+  align-items: start;
+}
+
+.about-text p { margin-bottom: var(--space-2); }
+.about-text p:last-child { margin-bottom: 0; }
+
+.about-stats {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.stat-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--indigo-700);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-card);
+  padding: var(--space-2) var(--space-3);
+  display: flex;
+  flex-direction: column;
+}
+
+.stat-value {
+  font-size: 1.9rem;
+  font-weight: 700;
+  color: var(--indigo-700);
+  line-height: 1.2;
+}
+
+.stat-unit {
+  font-size: 1rem;
+  font-weight: 600;
+  margin-left: 0.4rem;
+}
+
+.stat-label { color: var(--text-muted); font-size: 0.95rem; }
+
+/* ---------- Servicii ---------- */
+
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-3);
+}
+
+.service-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-card);
+  padding: var(--space-3);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.service-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 20px rgba(35, 33, 95, 0.14);
+}
+
+.service-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 10px;
+  background: var(--indigo-100);
+  color: var(--indigo-700);
+  margin-bottom: var(--space-2);
+}
+.service-icon svg { width: 1.6rem; height: 1.6rem; }
+
+.service-card h3 {
+  font-size: 1.15rem;
+  color: var(--indigo-900);
+  margin-bottom: var(--space-1);
+}
+
+.service-card p { color: var(--text-muted); font-size: 0.98rem; }
+
+/* ---------- Contact ---------- */
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--space-3);
+}
+
+.contact-card {
+  background: var(--indigo-50);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: var(--space-3);
+}
+
+.contact-card h3 {
+  font-size: 1rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--indigo-700);
+  margin-bottom: var(--space-1);
+}
+
+.contact-card address { font-style: normal; }
+
+.contact-card a {
+  color: var(--indigo-900);
+  font-weight: 600;
+  text-decoration: none;
+  display: inline-block;
+  padding-block: 0.15rem;
+}
+.contact-card a:hover { color: var(--accent-dark); text-decoration: underline; }
+
+.fiscal-euid { overflow-wrap: anywhere; }
+
+/* ---------- Footer ---------- */
+
+.site-footer {
+  background: var(--indigo-900);
+  color: #cfd0f0;
+  font-size: 0.9rem;
+  padding-block: var(--space-3);
+}
+
+.footer-inner { text-align: center; }
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 900px) {
+  .about-grid { grid-template-columns: 1fr; gap: var(--space-4); }
+  .services-grid { grid-template-columns: 1fr 1fr; }
+  .contact-grid { grid-template-columns: 1fr 1fr; }
+}
+
+@media (max-width: 600px) {
+  .section { padding-block: var(--space-6); }
+  .hero { padding-block: var(--space-6) calc(var(--space-6) + 2.5rem); }
+  .services-grid { grid-template-columns: 1fr; }
+  .contact-grid { grid-template-columns: 1fr; }
+  .header-inner { justify-content: center; }
+  .site-nav { flex-wrap: wrap; justify-content: center; }
+  .logo-img { height: 2rem; }
+}
