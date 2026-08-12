@@ -369,4 +369,59 @@ button:focus-visible {
   .header-inner { justify-content: center; }
   .site-nav { flex-wrap: wrap; justify-content: center; }
   .logo-img { height: 2rem; }
+  .service-area-banner-inner {
+    font-size: 0.85rem;
+    text-align: center;
+    justify-content: center;
+  }
+}
+
+/* ---------- Comutator de limbă ---------- */
+
+.lang-toggle {
+  font-family: inherit;
+  font-weight: 700;
+  font-size: 0.85rem;
+  letter-spacing: 0.03em;
+  color: var(--indigo-700);
+  background: transparent;
+  border: 1.5px solid var(--indigo-700);
+  border-radius: 8px;
+  padding: 0.4rem 0.75rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.lang-toggle:hover {
+  background: var(--indigo-700);
+  color: #fff;
+}
+
+/* ---------- Banner zonă de transport ---------- */
+
+.service-area-banner {
+  background: var(--indigo-50);
+  border-bottom: 1px solid var(--border);
+}
+
+.service-area-banner-inner {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding-block: 0.65rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--indigo-900);
+}
+
+.service-area-banner-inner strong {
+  color: var(--accent-dark);
+}
+
+.banner-icon {
+  flex: none;
+  width: 1.1rem;
+  height: 1.1rem;
+  color: var(--accent);
 }
